@@ -133,3 +133,59 @@ The assignment states that Product's `getSummary()` should be final, but it also
 
 Since PHP does not allow a final method to be overridden, I removed the final keyword from `getSummary()` so that the required subclass summaries could work. The `getSku()` and `getPrice()` methods remain final.
 
+
+
+## Question 3: Polymorphism (Checkout Payment Methods)
+
+### How to Run
+
+Open the terminal inside the `q3-polymorphism` folder and execute:
+
+```bash
+php index.php
+```
+
+### Program Output
+
+```text
+--- CHECKOUT PAYMENTS ---
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending in 5678 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total Fees: GHS 10.50
+
+--- INVALID MOBILE MONEY TEST ---
+Payment rejected: Phone number must contain 10 digits starting with 0.
+```
+
+### Answers to README Questions
+
+**1. Explain how checkout() gives a different result for each object although its code never changes.**
+
+The checkout() function gives different results because of polymorphism.
+
+All four payment classes implement the PaymentMethod interface, which requires them to provide the getName() and getFee() methods.
+
+Although checkout() accepts the general PaymentMethod type, each payment object has its own implementation of these methods.
+
+When checkout() calls getName() and getFee(), PHP automatically uses the implementation belonging to the actual object passed to the function.
+
+For example, MobileMoney calculates a fee of 1%, CardPayment calculates 2.5%, CashPayment charges nothing, and BankTransfer charges a fixed GHS 3.50.
+
+Therefore, the same checkout() function can process different payment methods without changing its code or checking the type of object it receives.
+
+**2. What would you need to add, and what would you not need to change, to support a new payment type such as a gift voucher?**
+
+To support a new payment method such as a gift voucher, I would create a new GiftVoucher class that implements the PaymentMethod interface.
+
+The class would provide its own implementations of getName() and getFee() according to the gift voucher's requirements.
+
+I would not need to change the existing checkout() function because it already accepts any object that implements PaymentMethod.
+
+I would also not need to change the existing payment classes. I would only add the new class and include its object in the payments array.
+
+This demonstrates that polymorphism makes the program easier to extend without modifying the existing checkout functionality.
+
+
