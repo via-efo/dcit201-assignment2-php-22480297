@@ -7,9 +7,7 @@ declare(strict_types=1);
 
 class StudentRecord
 {
-
     private array $scores = [];
-
     public function __construct(
         public readonly string $studentId,
         private string         $name

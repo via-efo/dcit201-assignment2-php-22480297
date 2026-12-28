@@ -8,7 +8,6 @@ declare(strict_types=1);
 require_once "StudentRecord.php";
 
 try {
-
     $record = new StudentRecord("22480297", "Anku Jeremiah Dzidzorm");
 
     echo "Student Name: " . $record->getName() . PHP_EOL;
