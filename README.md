@@ -189,3 +189,55 @@ I would also not need to change the existing payment classes. I would only add t
 This demonstrates that polymorphism makes the program easier to extend without modifying the existing checkout functionality.
 
 
+
+## Question 4: Abstraction (Report Exporters)
+
+### Program Output
+
+```text
+--- CSV REPORT ---
+Name,Student ID,Course,Score
+Ama Mensah,12345678,DCIT 201,85
+Kofi Mensah,23456789,MATH 122,78
+Akosua Brown,34567890,STAT 112,67
+Total Records: 3
+Generated on 2026-12-28
+
+--- MARKDOWN REPORT ---
+# Student Lab Scores
+| Name | Student ID | Course | Score |
+| --- | --- | --- | --- |
+| Ama Mensah | 12345678 | DCIT 201 | 85 |
+| Kofi Mensah | 23456789 | MATH 122 | 78 |
+| Akosua Brown | 34567890 | STAT 112 | 67 |
+Total Records: 3
+Generated on 2026-12-28
+
+--- SAVING REPORTS ---
+CSV saved to: output/student_scores.csv
+Markdown saved to: output/student_scores.md
+
+--- ABSTRACT CLASS TEST ---
+Cannot create ReportExporter: Cannot instantiate abstract class ReportExporter
+```
+
+### Answers to README Questions
+
+**1. Explain why export() is final while formatHeader() and formatRow() are abstract.**
+
+The `export()` method is declared final because the general exporting process should remain the same for all report exporters. It follows the same steps by generating the header, processing each row and adding the footer. Making it final prevents subclasses from changing this process.
+
+The `formatHeader()` and `formatRow()` methods are abstract because different exporters need different formatting methods. For example, CsvExporter separates values with commas, while MarkdownExporter uses headings and Markdown table formatting.
+
+This allows each subclass to provide its own formatting without changing the general exporting process.
+
+**2. Compare the roles of the interface, abstract class and trait in your solution.**
+
+The **Exportable interface** defines the methods that every exporter must provide. It ensures that each exporter has an `export()` method and a `getFileExtension()` method.
+
+The **ReportExporter abstract class** provides the common structure and exporting process. It implements the Exportable interface, uses the Timestampable trait and contains the shared title, date and footer functionality. It also declares abstract formatting methods that its subclasses must implement.
+
+The **Timestampable trait** provides the reusable `stamp()` method, which adds the generation date to the report. It allows the timestamp functionality to be reused without creating another parent class.
+
+Therefore, the interface defines what an exporter must do, the abstract class provides the common implementation, and the trait provides reusable functionality
+
