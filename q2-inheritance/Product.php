@@ -25,14 +25,12 @@ class Product
     {
         return $this->price;
     }
-
      public function getSummary(): string
     {
 
         return $this->name . " (" . $this->sku . ") - GHS "
             . number_format($this->price, 2);
     }
-
     public function applyDiscount(float $percent): void
     {
 

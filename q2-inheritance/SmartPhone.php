@@ -30,7 +30,6 @@ class SmartPhone extends ElectronicItem
 
         $this->storageGB = $storageGB;
     }
-
     public function getSummary(): string
     {
 

@@ -31,7 +31,6 @@ class FoodItem extends Product
 
         return $this->expiryDate < $today;
     }
-
     public function getSummary(): string
     {
 

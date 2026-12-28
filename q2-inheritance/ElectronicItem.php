@@ -9,7 +9,6 @@ require_once "Product.php";
 
 class ElectronicItem extends Product
 {
-
     protected int $warrantyMonths;
 
     public function __construct(
