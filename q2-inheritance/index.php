@@ -54,7 +54,6 @@ echo $phone->getSummary() . PHP_EOL;
 echo "\n--- FOOD EXPIRY CHECK ---\n";
 
 $today = "2026-12-28";
-
 echo "Jasmine Rice expired: ";
 var_dump($food1->isExpired($today));
 
